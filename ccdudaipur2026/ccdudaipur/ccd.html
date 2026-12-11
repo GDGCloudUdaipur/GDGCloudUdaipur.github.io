@@ -81,12 +81,12 @@
       <span class="brand-text">CCD <b>Udaipur</b> '26</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#story">The day</a>
-      <a href="#glory">Mewar</a>
-      <a href="#places">Places</a>
+      <a href="#speakers">Speakers</a>
       <a href="#thirdspace">Venue</a>
       <a href="#agenda">Agenda</a>
-      <a href="#speakers">Speakers</a>
+      <a href="#hackathon">Hackathon</a>
+      <a href="#glory">Mewar</a>
+      <a href="#places">Places</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
@@ -118,7 +118,7 @@
           <p class="lede">Google Cloud Community Days comes to the City of Lakes. One full day of Gemini, AI agents and Google Cloud, made by GDG Cloud Udaipur for everyone who would rather <b>build</b> than just watch.</p>
           <div class="cta-row">
             <a class="btn btn-dark" data-link="tickets" href="#register" target="_blank" rel="noopener">Get your ticket <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#story">Walk through the day</a>
+            <a class="btn btn-ghost" href="#speakers">Meet the speakers</a>
           </div>
         </div>
       </div>
@@ -171,47 +171,148 @@
       <div class="marquee-row small"><div class="track rev" id="mq2"></div></div>
     </div>
 
-    <!-- STORY -->
-    <section class="story" id="story" aria-label="A day in Udaipur">
-      <div class="story-track">
-        <div class="story-stage">
-          <div class="story-scene" id="storyScene"></div>
-          <div class="story-clock"><span>A DAY IN UDAIPUR</span><b id="storyClock">06:00</b></div>
-          <div class="story-progress"><i id="storyBar"></i></div>
+    <!-- SPEAKERS -->
+    <section class="section alt" id="speakers">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Speakers</span>
+          <h2>Meet our <em>speakers.</em></h2>
+          <p>Meet the builders and AI leaders joining us at Cloud Community Days Udaipur.</p>
+        </div>
+        <div class="speakers" id="speakerGrid"></div>
+      </div>
+    </section>
+
+    <!-- THE THIRD SPACE: a scroll-driven tour of the venue -->
+    <section class="tsx" id="thirdspace" aria-label="A tour of the venue, The Third Space, Udaipur">
+      <div class="tsx-track">
+        <div class="tsx-stage">
+          <div class="tsx-int" id="tsxInt"></div>
+          <div class="tsx-ext" id="tsxExt"></div>
+          <div class="tsx-flash" aria-hidden="true"></div>
+          <div class="tsx-clock" aria-hidden="true"><i></i><b>Afternoon</b></div>
+          <div class="tsx-card">
+            <span class="eyebrow">The venue · <span lang="hi">द थर्ड स्पेस</span></span>
+            <h2>The Third <em>Space.</em></h2>
+            <p>A marble lantern on the edge of Udaipur. Dharohar's centre for learning and culture wears a skin of hand-cut jaali that glows from inside after dark.</p>
+            <ul class="tsx-facts"><li>Theatre</li><li>Maker spaces</li><li>Library</li><li>Rooftop lookout</li></ul>
+            <span class="tsx-hint">Keep scrolling: the sun is going down</span>
+          </div>
+          <div class="tsx-card">
+            <span class="eyebrow">Step inside</span>
+            <h2>Through the <em>lantern.</em></h2>
+            <p>Under the pilotis, past the lit lobby and into the hall where CCD Udaipur opens.</p>
+          </div>
+          <div class="tsx-card">
+            <span class="eyebrow">The keynote hall</span>
+            <h2>Your seat is <em>waiting.</em></h2>
+            <p>Raked seats, star-lit ceiling, a big screen and lounge benches up front for the builders who like to sit close. Sunday 20 December 2026.</p>
+            <div class="cta-row"><a class="btn btn-light" data-link="tickets" target="_blank" rel="noopener">Get your ticket →</a><a class="btn btn-outline-light" href="#venue">Directions</a></div>
+          </div>
         </div>
       </div>
-      <article class="chapter" data-hour="6.1">
-        <div class="chapter-card">
-          <div class="chapter-kicker"><svg><use href="#i-spark"/></svg> Learn it <span>06:00 · Gangaur Ghat</span></div>
-          <h2>Learn it at <em>first light.</em></h2>
-          <p>Mist lifts off Pichola, the aarti lamps burn down on the ghat, and the day opens with deep dives on Gemini, agentic AI, data and cloud architecture from people who run these systems for a living.</p>
-          <ul class="chips"><li>Gemini & multimodal</li><li>Agents with ADK</li><li>Data that talks back</li></ul>
+    </section>
+
+    <!-- VENUE -->
+    <section class="section" id="venue">
+      <div class="wrap venue">
+        <div class="venue-copy reveal">
+          <span class="eyebrow">Venue</span>
+          <h2 data-bind="venueName">The Third Space</h2>
+          <p data-bind="venueAddress"></p>
+          <dl class="facts">
+            <div><dt>Date</dt><dd data-bind="dateLong">Sun, 20 Dec 2026</dd></div>
+            <div><dt>Time</dt><dd data-bind="timeRange">9:00 AM – 6:30 PM IST</dd></div>
+            <div><dt>Expected</dt><dd><span data-bind="expected">300+</span> builders</dd></div>
+          </dl>
+          <div class="cta-row">
+            <a class="btn btn-dark" id="directions" target="_blank" rel="noopener">Directions in Google Maps</a>
+            <a class="btn btn-ghost" data-link="tickets" href="#register" target="_blank" rel="noopener">Get tickets</a>
+          </div>
         </div>
-      </article>
-      <article class="chapter" data-hour="12.5">
-        <div class="chapter-card">
-          <div class="chapter-kicker"><svg><use href="#i-half"/></svg> Build it <span>12:30 · Over the Old City</span></div>
-          <h2>Build it <em>by noon.</em></h2>
-          <p>Kites over the rooftops, laptops open below. Follow-along Build Labs take you from an empty project to a deployed app on Cloud Run and Firebase, with Cloud credits on us and mentors walking the rows.</p>
-          <ul class="chips"><li>Hands-on labs</li><li>Credits included</li><li>Mentors on the floor</li></ul>
+        <div class="map reveal">
+          <iframe id="mapFrame" title="Map: The Third Space, Udaipur" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
-      </article>
-      <article class="chapter" data-hour="17.6">
-        <div class="chapter-card">
-          <div class="chapter-kicker"><svg><use href="#i-flower"/></svg> Ship it <span>17:30 · Sajjangarh ridge</span></div>
-          <h2>Ship it <em>by sunset.</em></h2>
-          <p>As the ropeway carries the last cabins up Machla Magra and the sun drops behind the Monsoon Palace, the best Rapid Hack teams and Code for Communities winners demo what they built.</p>
-          <ul class="chips"><li>Rapid Hacks</li><li>Live demos</li><li>Prizes</li></ul>
+      </div>
+    </section>
+
+    <div class="mehrab" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span></div>
+
+    <!-- AGENDA -->
+    <section class="section alt" id="agenda">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Agenda</span>
+          <h2 id="agendaTitle">The agenda is <em>being written.</em></h2>
+          <p id="agendaLede">Sessions, labs and timings are announced soon. Here is the shape of the day while the seal is still on.</p>
         </div>
-      </article>
-      <article class="chapter" data-hour="20.2">
-        <div class="chapter-card">
-          <div class="chapter-kicker"><svg><use href="#i-star"/></svg> Celebrate it <span>20:00 · Lake Pichola</span></div>
-          <h2>Celebrate it <em>under the lights.</em></h2>
-          <p>December in Udaipur: the palace glows gold, diyas drift on the water and wedding fireworks break over the lake. We end with awards, a group photo and a long walk by the water talking about what you'll build next.</p>
-          <ul class="chips"><li>Awards</li><li>Community</li><li>Chai by the lake</li></ul>
+
+        <div class="farman-wrap" id="agendaTba">
+          <div class="farman reveal">
+            <div class="farman-seal"><svg><use href="#i-star"/></svg></div>
+            <span class="eyebrow">Sealed · announcing soon</span>
+            <h3>Agenda <em>revealing soon</em></h3>
+            <p>Speakers are revealed first, then the full agenda. When it lands you'll be able to star sessions, build your own day and export it to your calendar, right here.</p>
+            <div class="cta-row">
+              <button class="btn btn-dark" id="tbaCal">Add 20 Dec to my calendar</button>
+              <a class="btn btn-ghost" data-link="event" target="_blank" rel="noopener">Get notified</a>
+            </div>
+          </div>
+          <div class="shape reveal">
+            <h3>The shape of the day</h3>
+            <ol class="shape-list">
+              <li><svg><use href="#i-spark"/></svg><div><b>Morning keynotes</b><span>Where Cloud and AI are heading, and what it means for builders here.</span></div></li>
+              <li><svg><use href="#i-half"/></svg><div><b>Build Labs, all day</b><span>Follow-along labs from empty project to deployed app. Credits included.</span></div></li>
+              <li><svg><use href="#i-flower"/></svg><div><b>Rapid Hacks & live quiz</b><span>30-minute mini hackathons and Cloud Ka Sawaal between sessions.</span></div></li>
+              <li><svg><use href="#i-star"/></svg><div><b>Sunset showcase</b><span>Demos, awards and the group photo with the lake behind us.</span></div></li>
+            </ol>
+            <div class="track-chips" id="trackChips"></div>
+          </div>
         </div>
-      </article>
+
+        <div id="agendaLive" hidden>
+        <div class="agenda-tools">
+          <div class="filters" id="trackFilters" role="tablist" aria-label="Filter by track"></div>
+          <div class="agenda-actions">
+            <label class="switch"><input type="checkbox" id="onlyMine" /><span></span> My agenda <b id="myCount">0</b></label>
+            <input class="search" id="agendaSearch" type="search" placeholder="Search sessions" aria-label="Search sessions" />
+            <button class="btn btn-ghost btn-sm" id="exportMine">Export my agenda .ics</button>
+          </div>
+        </div>
+        <div class="agenda" id="agendaList"></div>
+        <p class="agenda-empty" id="agendaEmpty" hidden>Nothing here yet. Tap the ☆ on any session to add it to your agenda.</p>
+        </div>
+        <p class="footnote">Times are IST. Everything is subject to change until the day. <svg class="egg lotus-egg mini inline" data-lake="3" tabindex="0" role="button" aria-label="A lotus"><use href="#i-lotus"/></svg></p>
+      </div>
+    </section>
+
+    <!-- HACKATHON -->
+    <section class="section" id="hackathon">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow" id="hackEyebrow">Build with Gemini · Mini Hackathon</span>
+          <h2 id="hackTitle">Build solo. <em>Pitch on stage.</em></h2>
+          <p id="hackSubtitle">Calling all registered attendees of Google Cloud Community Days Udaipur 2026! Hosted by GDG Cloud Udaipur — build solo with Gemini and pitch live on stage at Third Space, Udaipur on 20th December.</p>
+        </div>
+        <div class="hk-tracks" id="hackTracks"></div>
+        <div class="hk-grid">
+          <div class="shape reveal">
+            <h3>Key details</h3>
+            <dl class="hk-details" id="hackDetails"></dl>
+            <div class="cta-row">
+              <a class="btn btn-dark" id="hackSubmit" target="_blank" rel="noopener">Submit your project →</a>
+              <a class="btn btn-ghost" data-link="tickets" href="#register" target="_blank" rel="noopener">Register for CCD</a>
+            </div>
+          </div>
+          <div class="farman hk-prizes reveal">
+            <div class="farman-seal"><svg><use href="#i-star"/></svg></div>
+            <span class="eyebrow">Prizes up for grabs</span>
+            <h3>Win &amp; pitch <em>live.</em></h3>
+            <p>Top 10 finalists will pitch live in front of our jury at Third Space, Udaipur on 20th December 2026.</p>
+            <ul class="hk-prize-list" id="hackPrizes"></ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- THE GLORY OF MEWAR: Maharana Pratap and Chetak at Haldighati -->
@@ -337,68 +438,6 @@
       </div>
     </section>
 
-    <!-- AGENDA -->
-    <section class="section" id="agenda">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Agenda</span>
-          <h2 id="agendaTitle">The agenda is <em>being written.</em></h2>
-          <p id="agendaLede">Sessions, labs and timings are announced soon. Here is the shape of the day while the seal is still on.</p>
-        </div>
-
-        <div class="farman-wrap" id="agendaTba">
-          <div class="farman reveal">
-            <div class="farman-seal"><svg><use href="#i-star"/></svg></div>
-            <span class="eyebrow">Sealed · announcing soon</span>
-            <h3>Agenda <em>revealing soon</em></h3>
-            <p>Speakers are revealed first, then the full agenda. When it lands you'll be able to star sessions, build your own day and export it to your calendar, right here.</p>
-            <div class="cta-row">
-              <button class="btn btn-dark" id="tbaCal">Add 20 Dec to my calendar</button>
-              <a class="btn btn-ghost" data-link="event" target="_blank" rel="noopener">Get notified</a>
-            </div>
-          </div>
-          <div class="shape reveal">
-            <h3>The shape of the day</h3>
-            <ol class="shape-list">
-              <li><svg><use href="#i-spark"/></svg><div><b>Morning keynotes</b><span>Where Cloud and AI are heading, and what it means for builders here.</span></div></li>
-              <li><svg><use href="#i-half"/></svg><div><b>Build Labs, all day</b><span>Follow-along labs from empty project to deployed app. Credits included.</span></div></li>
-              <li><svg><use href="#i-flower"/></svg><div><b>Rapid Hacks & live quiz</b><span>30-minute mini hackathons and Cloud Ka Sawaal between sessions.</span></div></li>
-              <li><svg><use href="#i-star"/></svg><div><b>Sunset showcase</b><span>Demos, awards and the group photo with the lake behind us.</span></div></li>
-            </ol>
-            <div class="track-chips" id="trackChips"></div>
-          </div>
-        </div>
-
-        <div id="agendaLive" hidden>
-        <div class="agenda-tools">
-          <div class="filters" id="trackFilters" role="tablist" aria-label="Filter by track"></div>
-          <div class="agenda-actions">
-            <label class="switch"><input type="checkbox" id="onlyMine" /><span></span> My agenda <b id="myCount">0</b></label>
-            <input class="search" id="agendaSearch" type="search" placeholder="Search sessions" aria-label="Search sessions" />
-            <button class="btn btn-ghost btn-sm" id="exportMine">Export my agenda .ics</button>
-          </div>
-        </div>
-        <div class="agenda" id="agendaList"></div>
-        <p class="agenda-empty" id="agendaEmpty" hidden>Nothing here yet. Tap the ☆ on any session to add it to your agenda.</p>
-        </div>
-        <p class="footnote">Times are IST. Everything is subject to change until the day. <svg class="egg lotus-egg mini inline" data-lake="3" tabindex="0" role="button" aria-label="A lotus"><use href="#i-lotus"/></svg></p>
-      </div>
-    </section>
-
-    <div class="mehrab" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span></div>
-
-    <!-- SPEAKERS -->
-    <section class="section alt" id="speakers">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Speakers</span>
-          <h2>Meet our <em>speakers.</em></h2>
-          <p>Meet the builders and AI leaders joining us at Cloud Community Days Udaipur. Speaker photos will be added soon.</p>
-        </div>
-        <div class="speakers" id="speakerGrid"></div>
-      </div>
-    </section>
-
     <!-- PLAY -->
     <section class="section" id="play">
       <div class="wrap">
@@ -486,61 +525,8 @@
       </div>
     </section>
 
-    <!-- THE THIRD SPACE: a scroll-driven tour of the venue -->
-    <section class="tsx" id="thirdspace" aria-label="A tour of the venue, The Third Space, Udaipur">
-      <div class="tsx-track">
-        <div class="tsx-stage">
-          <div class="tsx-int" id="tsxInt"></div>
-          <div class="tsx-ext" id="tsxExt"></div>
-          <div class="tsx-flash" aria-hidden="true"></div>
-          <div class="tsx-clock" aria-hidden="true"><i></i><b>Afternoon</b></div>
-          <div class="tsx-card">
-            <span class="eyebrow">The venue · <span lang="hi">द थर्ड स्पेस</span></span>
-            <h2>The Third <em>Space.</em></h2>
-            <p>A marble lantern on the edge of Udaipur. Dharohar's centre for learning and culture wears a skin of hand-cut jaali that glows from inside after dark.</p>
-            <ul class="tsx-facts"><li>Theatre</li><li>Maker spaces</li><li>Library</li><li>Rooftop lookout</li></ul>
-            <span class="tsx-hint">Keep scrolling: the sun is going down</span>
-          </div>
-          <div class="tsx-card">
-            <span class="eyebrow">Step inside</span>
-            <h2>Through the <em>lantern.</em></h2>
-            <p>Under the pilotis, past the lit lobby and into the hall where CCD Udaipur opens.</p>
-          </div>
-          <div class="tsx-card">
-            <span class="eyebrow">The keynote hall</span>
-            <h2>Your seat is <em>waiting.</em></h2>
-            <p>Raked seats, star-lit ceiling, a big screen and lounge benches up front for the builders who like to sit close. Sunday 20 December 2026.</p>
-            <div class="cta-row"><a class="btn btn-light" data-link="tickets" target="_blank" rel="noopener">Get your ticket →</a><a class="btn btn-outline-light" href="#venue">Directions</a></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VENUE -->
-    <section class="section" id="venue">
-      <div class="wrap venue">
-        <div class="venue-copy reveal">
-          <span class="eyebrow">Venue</span>
-          <h2 data-bind="venueName">The Third Space</h2>
-          <p data-bind="venueAddress"></p>
-          <dl class="facts">
-            <div><dt>Date</dt><dd data-bind="dateLong">Sun, 20 Dec 2026</dd></div>
-            <div><dt>Time</dt><dd data-bind="timeRange">9:00 AM – 6:30 PM IST</dd></div>
-            <div><dt>Expected</dt><dd><span data-bind="expected">300+</span> builders</dd></div>
-          </dl>
-          <div class="cta-row">
-            <a class="btn btn-dark" id="directions" target="_blank" rel="noopener">Directions in Google Maps</a>
-            <a class="btn btn-ghost" data-link="tickets" href="#register" target="_blank" rel="noopener">Get tickets</a>
-          </div>
-        </div>
-        <div class="map reveal">
-          <iframe id="mapFrame" title="Map: The Third Space, Udaipur" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-      </div>
-    </section>
-
     <!-- PARTNERS -->
-    <section class="section alt" id="partners">
+    <section class="section" id="partners">
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">Partners</span>
@@ -554,7 +540,7 @@
     </section>
 
     <!-- COMMUNITY -->
-    <section class="section" id="community">
+    <section class="section alt" id="community">
       <div class="wrap">
         <div class="community">
           <div class="c-card blue reveal">
@@ -581,7 +567,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section alt" id="faq">
+    <section class="section" id="faq">
       <div class="wrap narrow">
         <div class="section-head reveal">
           <span class="eyebrow">FAQ</span>
@@ -619,7 +605,7 @@
         <p class="muted small">Organised by GDG Cloud Udaipur, an independent Google Developer Groups community. Google Cloud and related marks are trademarks of Google LLC.</p>
       </div>
       <div class="footer-links">
-        <a href="#agenda">Agenda</a><a href="#speakers">Speakers</a><a href="#play">Play</a><a href="#explore">Explore Udaipur</a>
+        <a href="#speakers">Speakers</a><a href="#venue">Venue</a><a href="#agenda">Agenda</a><a href="#hackathon">Hackathon</a><a href="#play">Play</a><a href="#explore">Explore Udaipur</a>
         <a data-link="tickets" target="_blank" rel="noopener">Tickets on KonfHub</a><a data-link="event" target="_blank" rel="noopener">GDG event page</a>
         <a data-link="volunteer" target="_blank" rel="noopener">Volunteer with us</a>
         <a href="#glory">The glory of Mewar</a><a href="#places">Iconic Udaipur</a>
@@ -651,7 +637,7 @@
 
   <!-- Mobile menu -->
   <div class="mobile-menu" id="mobileMenu" hidden>
-    <a href="#story">The day</a><a href="#glory">Mewar</a><a href="#places">Places</a><a href="#dive">Beneath the lake</a><a href="#journey">Journey</a><a href="#agenda">Agenda</a><a href="#speakers">Speakers</a><a href="#play">Play</a><a href="#explore">Udaipur</a><a href="#venue">Venue</a><a href="#partners">Partners</a><a href="#faq">FAQ</a>
+    <a href="#speakers">Speakers</a><a href="#venue">Venue</a><a href="#agenda">Agenda</a><a href="#hackathon">Hackathon</a><a href="#glory">Mewar</a><a href="#places">Places</a><a href="#dive">Beneath the lake</a><a href="#journey">Journey</a><a href="#play">Play</a><a href="#explore">Udaipur</a><a href="#partners">Partners</a><a href="#faq">FAQ</a>
     <button class="mm-theme" id="mmTheme">☾ Day / night</button>
     <a data-link="volunteer" target="_blank" rel="noopener">Volunteer with us</a>
     <a class="btn btn-dark" data-link="tickets" target="_blank" rel="noopener">Get tickets</a>

@@ -84,6 +84,11 @@ window.CCD = {
     { id: "sp1", name: "Austin Reich", role: "Data & AI Engineer", company: "Cloudwerx", location: "Australia", photo: "", seal: "blue",photo: "assets/img/austin.png"},
     { id: "sp2", name: "Gaurav Kheterpal", role: "CEO & Chief Evangelist - Copado", company: "Vanshiv Technologies", photo: "", seal: "green",photo: "assets/img/gaurav.png"  },
     { id: "sp3", name: "Keshan Sodimana", role: "ML Architect", company: "London Stock Exchange", location: "Sri Lanka", photo: "", seal: "yellow",photo: "assets/img/keshan.png"  },
+    { id: "sp4", name: "Nishi Ajmera", role: "Solutions Architect", company: "Publicis Sapient", location: "United Kingdom", photo: "assets/img/nishi.png", seal: "red" },
+    { id: "sp5", name: "Aditya Joshi", role: "Senior Software Engineer", company: "Walmart", photo: "assets/img/aditya.png", seal: "blue" },
+    { id: "sp6", name: "Umesh Kumhar", role: "Senior Technical Consultant", company: "Google", photo: "assets/img/umesh.png", seal: "green" },
+    { id: "sp7", name: "Rivu Chakraborty", role: "Engineering Lead", company: "Sarvam AI", photo: "assets/img/rivu.png", seal: "yellow" },
+    { id: "sp8", name: "Kalika Prasad Mishra", role: "Chief Technology Officer", company: "Codes For Tomorrow", photo: "assets/img/kalika.png", seal: "red" },
   ],
   speakerSlots: 8,
 
@@ -113,8 +118,32 @@ window.CCD = {
     { tier: "Community", slots: 6, perks: ["Logo on site", "Social shout-out", "2 passes"] },
   ],
   sponsors: [
-    // { tier: "Gold", name: "Company", logo: "assets/img/sponsors/company.svg", url: "https://…" },
+    { tier: "Title partner", name: "Cake Wallet", logo: "", url: "" },
   ],
+
+  hackathon: {
+    eyebrow: "Build with Gemini · Mini Hackathon",
+    title: "Build solo. <em>Pitch on stage.</em>",
+    subtitle: "Calling all registered attendees of Google Cloud Community Days Udaipur 2026! Hosted by GDG Cloud Udaipur — build solo with Gemini and pitch live on stage at Third Space, Udaipur on 20th December.",
+    submitUrl: "https://lnkd.in/gchQTr6r",
+    tracks: [
+      { num: "01", color: "blue", title: "Local Impact", text: "Solve a real-world challenge for Udaipur, Rajasthan, or local communities." },
+      { num: "02", color: "green", title: "End-to-End Calling Agent", text: "Build a real-time voice agent that handles a complete call workflow and triggers real actions." },
+      { num: "03", color: "yellow", title: "Innovation with Gemini", text: "Push boundaries with bold multimodal, agentic, or creative AI builds." },
+    ],
+    details: [
+      { label: "Format", value: "Solo Participation" },
+      { label: "Eligibility", value: "Exclusively for registered CCD Udaipur 2026 participants" },
+      { label: "Deliverables", value: "Code (GitHub Repo), Demo Video (2–3 mins), and Pitch Deck" },
+      { label: "Submission Deadline", value: "17th December 2026 (11:59 PM)" },
+      { label: "Live Finale (20th Dec)", value: "Top 10 finalists will pitch live in front of our jury at CCD Udaipur 2026!" },
+    ],
+    prizes: [
+      { icon: "spark", name: "Smartwatch" },
+      { icon: "half", name: "Wireless Earbuds" },
+      { icon: "flower", name: "Wireless Charger with Ambient LED Lamp" },
+    ],
+  },
 
   team: [
     // { name: "…", role: "Organiser", photo: "assets/img/team/….jpg", link: "https://…" },
@@ -243,6 +272,7 @@ window.CCD = {
     dive: ["Holding my breath… glub glub.", "These bubbles are all things you can build with."],
     journey: ["Two stops done, two to go."],
     agenda: ["The seal breaks soon. Add the date to your calendar!"],
+    hackathon: ["Build solo with Gemini and pitch live at Third Space!"],
     speakers: ["Someone is behind every window. Revealing soon!"],
     play: ["Make a Shahi Pass. It looks great on LinkedIn."],
     explore: ["Try the dal baati churma. Trust me."],

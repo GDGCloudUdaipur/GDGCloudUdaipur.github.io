@@ -275,26 +275,28 @@
 
   /* ---------- story (scroll-driven day) ---------- */
   const storyEl = $("#story");
-  const story = UdaipurScene.build($("#storyScene"), { seed: 5, lotus: 1, lotusX: 360 });
-  const chapters = $$(".chapter", storyEl);
-  const hours = chapters.map((c) => +c.dataset.hour);
-  story.setHour(hours[0]);
-  let storyTick = false;
-  function onStory() {
-    storyTick = false;
-    const vh = innerHeight;
-    const top = storyEl.getBoundingClientRect().top;
-    const f = Math.max(0, Math.min(chapters.length - 1, -top / vh));
-    const i = Math.min(chapters.length - 2, Math.floor(f));
-    const hr = hours[i] + (hours[i + 1] - hours[i]) * (f - i);
-    story.setHour(hr);
-    $("#storyClock").textContent = hhmm(hr);
-    $("#storyBar").style.width = (f / (chapters.length - 1)) * 100 + "%";
+  if (storyEl && $("#storyScene")) {
+    const story = UdaipurScene.build($("#storyScene"), { seed: 5, lotus: 1, lotusX: 360 });
+    const chapters = $$(".chapter", storyEl);
+    const hours = chapters.map((c) => +c.dataset.hour);
+    story.setHour(hours[0]);
+    let storyTick = false;
+    function onStory() {
+      storyTick = false;
+      const vh = innerHeight;
+      const top = storyEl.getBoundingClientRect().top;
+      const f = Math.max(0, Math.min(chapters.length - 1, -top / vh));
+      const i = Math.min(chapters.length - 2, Math.floor(f));
+      const hr = hours[i] + (hours[i + 1] - hours[i]) * (f - i);
+      story.setHour(hr);
+      $("#storyClock").textContent = hhmm(hr);
+      $("#storyBar").style.width = (f / (chapters.length - 1)) * 100 + "%";
+    }
+    addEventListener("scroll", () => { if (!storyTick) { storyTick = true; requestAnimationFrame(onStory); } }, { passive: true });
+    onStory();
+    const chIO = new IntersectionObserver((ents) => ents.forEach((en) => en.target.classList.toggle("in", en.isIntersecting)), { threshold: 0.35 });
+    chapters.forEach((c) => chIO.observe(c));
   }
-  addEventListener("scroll", () => { if (!storyTick) { storyTick = true; requestAnimationFrame(onStory); } }, { passive: true });
-  onStory();
-  const chIO = new IntersectionObserver((ents) => ents.forEach((en) => en.target.classList.toggle("in", en.isIntersecting)), { threshold: 0.35 });
-  chapters.forEach((c) => chIO.observe(c));
 
   /* ---------- journey & stats ---------- */
   const shapeFor = { blue: "spark", green: "half", yellow: "flower", red: "star" };
@@ -421,8 +423,9 @@
   const sealCols = ["blue", "green", "yellow", "red"];
   function speakerCard(s, i) {
     const c = s.seal || sealCols[i % 4];
-    const inner = s.name && s.photo ? `<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">` : `<span class="jk-q">?</span>`;
-    return `<button class="jk reveal ${s.name ? "revealed" : ""}" data-speaker="${esc(s.id)}" style="--c:${colorVar(c)};transition-delay:${(i % 4) * 70}ms">
+    const hasPhoto = !!(s.name && s.photo);
+    const inner = hasPhoto ? `<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">` : `<span class="jk-q">?</span>`;
+    return `<button class="jk reveal ${s.name ? "revealed" : ""} ${hasPhoto ? "has-photo" : ""}" data-speaker="${esc(s.id)}" style="--c:${colorVar(c)};transition-delay:${(i % 4) * 70}ms">
       <div class="jk-frame"><div class="jk-window">${inner}</div><span class="jk-seal"><svg><use href="#i-${shapeFor[c] || "star"}"/></svg></span></div>
       <div class="jk-label">${s.name ? `<b>${esc(s.name)}</b><span>${esc([s.role, s.company, s.location].filter(Boolean).join(" · "))}</span>`
         : `<b>Revealing soon</b><span>Speaker ${String(i + 1).padStart(2, "0")}</span>`}</div></button>`;
@@ -623,12 +626,39 @@
   $("#mapFrame").src = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - dz * 1.4},${lat - dz},${lng + dz * 1.4},${lat + dz}&layer=mapnik${D.venue.confirmed ? `&marker=${lat},${lng}` : ""}`;
   $("#directions").href = `https://www.google.com/maps/dir/24.5399552,73.711616/Third+Space,+Shyam+Nagar,+Pulla+Bhuwana,+Arihant+Nagar,+Pahada,+Bhuwana,+Rajasthan+313001/@24.5770808,73.6886603,13z/data=!4m9!4m8!1m1!4e1!1m5!1m1!1s0x3967e52e86399e29:0x49c18b2e981e6cd3!2m2!1d73.7207545!2d24.6199734?entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D`;
 
+  /* ---------- hackathon ---------- */
+  if (D.hackathon && $("#hackTracks")) {
+    const H = D.hackathon;
+    $("#hackEyebrow").textContent = H.eyebrow;
+    $("#hackTitle").innerHTML = H.title;
+    $("#hackSubtitle").textContent = H.subtitle;
+    $("#hackSubmit").href = H.submitUrl;
+    $("#hackTracks").innerHTML = H.tracks.map((t, i) => `
+      <article class="mw reveal" style="--c:${colorVar(t.color)};transition-delay:${i * 70}ms">
+        <div class="mw-band"></div>
+        <span class="hk-num">${esc(t.num)} · Track</span>
+        <h3>${esc(t.title)}</h3>
+        <p>${esc(t.text)}</p>
+      </article>`).join("");
+    $("#hackDetails").innerHTML = H.details.map((d) => `<div><dt>${esc(d.label)}</dt><dd>${esc(d.value)}</dd></div>`).join("");
+    $("#hackPrizes").innerHTML = H.prizes.map((p) => `<li><svg><use href="#i-${esc(p.icon)}"/></svg><b>${esc(p.name)}</b></li>`).join("");
+  }
+
   /* ---------- partners & team ---------- */
-  $("#sponsorLogos").innerHTML = D.sponsors.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)} · ${esc(s.tier)}"><img src="${esc(s.logo)}" alt="${esc(s.name)}"></a>`).join("");
+  $("#sponsorLogos").innerHTML = D.sponsors.map((s) => {
+    const tag = s.url ? "a" : "div";
+    const attrs = s.url ? `href="${esc(s.url)}" target="_blank" rel="noopener"` : "";
+    const inner = s.logo
+      ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}">`
+      : `<div class="sponsor-badge"><span class="eyebrow">${esc(s.tier)}</span><b>${esc(s.name)}</b></div>`;
+    return `<${tag} class="sponsor-item" ${attrs} title="${esc(s.name)} · ${esc(s.tier)}">${inner}</${tag}>`;
+  }).join("");
   $("#tiers").innerHTML = D.sponsorTiers.map((t) => {
-    const taken = D.sponsors.filter((s) => s.tier === t.tier).length;
-    return `<div class="tier reveal"><h3>${esc(t.tier)}</h3><span class="slots">${t.slots - taken} of ${t.slots} open</span>
-      <ul>${t.perks.map((p) => `<li>${esc(p)}</li>`).join("")}</ul><div class="logo-slot"><span>your logo here</span></div></div>`;
+    const matched = D.sponsors.filter((s) => s.tier === t.tier);
+    const left = Math.max(0, t.slots - matched.length);
+    const slotText = matched.length ? matched.map((s) => esc(s.name)).join(" · ") : "your logo here";
+    return `<div class="tier reveal"><h3>${esc(t.tier)}</h3><span class="slots">${left === 0 ? "Filled" : `${left} of ${t.slots} open`}</span>
+      <ul>${t.perks.map((p) => `<li>${esc(p)}</li>`).join("")}</ul><div class="logo-slot ${matched.length ? "filled" : ""}"><span>${slotText}</span></div></div>`;
   }).join("");
   $("#teamGrid").innerHTML = D.team.map((m) => `<a class="member" href="${esc(m.link || "#")}" target="_blank" rel="noopener">
       ${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : ""}<b>${esc(m.name)}</b><span>${esc(m.role)}</span></a>`).join("");
@@ -671,10 +701,11 @@
   const cmd = $("#cmd"), cmdIn = $("#cmdInput"), cmdList = $("#cmdList");
   const go = (id) => () => document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   const commands = [
-    ...[["top", "Home"], ["story", "A day in Udaipur"], ["glory", "The glory of Mewar: Pratap & Chetak"], ["mewar", "Where Mewar meets Google"], ["places", "Iconic Udaipur"], ["dive", "Beneath the lake"], ["journey", "The road to CCD"], ["formats", "Formats"], ["agenda", "Agenda"], ["speakers", "Speakers"],
-      ["play", "Play"], ["explore", "Explore Udaipur"], ["thirdspace", "Tour the venue: The Third Space"], ["venue", "Venue & map"], ["partners", "Partners"], ["community", "Speak, volunteer, join"], ["faq", "FAQ"], ["register", "Register"]]
+    ...[["top", "Home"], ["speakers", "Speakers"], ["thirdspace", "Tour the venue: The Third Space"], ["venue", "Venue & map"], ["agenda", "Agenda"], ["hackathon", "Build with Gemini Mini Hackathon"], ["glory", "The glory of Mewar: Pratap & Chetak"], ["mewar", "Where Mewar meets Google"], ["places", "Iconic Udaipur"], ["dive", "Beneath the lake"], ["journey", "The road to CCD"], ["formats", "Formats"],
+      ["play", "Play"], ["explore", "Explore Udaipur"], ["partners", "Partners"], ["community", "Speak, volunteer, join"], ["faq", "FAQ"], ["register", "Register"]]
       .map(([id, label]) => ({ label, kind: "section", run: go(id) })),
     { label: "Buy tickets on KonfHub", kind: "action", run: () => open(D.links.tickets, "_blank", "noopener") },
+    { label: "Submit to Build with Gemini Mini Hackathon", kind: "action", run: () => D.hackathon?.submitUrl && open(D.hackathon.submitUrl, "_blank", "noopener") },
     { label: "Open the GDG event page", kind: "action", run: () => open(D.links.event, "_blank", "noopener") },
     { label: "Volunteer with us (interest form)", kind: "action", run: () => open(D.links.volunteer, "_blank", "noopener") },
     { label: "Add the event to my calendar", kind: "action", run: addEventIcs },
