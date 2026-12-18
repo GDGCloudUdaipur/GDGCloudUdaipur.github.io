@@ -401,9 +401,9 @@
     $("#agendaLede").textContent = "Star the sessions you want and they're saved on this device. Export your picks to your calendar in one tap. On the day, this page shows what's live right now.";
     renderAgenda();
   }
-  $("#tbaCal").onclick = () => { addEventIcs(); toast("Saved. <b>20 Dec 2026</b> is in your calendar file."); };
-  $("#tbaCal").onclick = () => { addEventIcs(); toast("Saved. <b>20 Dec 2026</b> is in your calendar file."); };
-  $("#trackChips").innerHTML = Object.entries(D.tracks).filter(([k]) => k !== "all")
+  if ($("#tbaCal")) $("#tbaCal").onclick = () => { addEventIcs(); toast("Saved. <b>20 Dec 2026</b> is in your calendar file."); };
+  if ($("#downloadAgenda")) $("#downloadAgenda").addEventListener("click", () => toast("Downloading <b>CCD Udaipur 2026</b> agenda…"));
+  if ($("#trackChips")) $("#trackChips").innerHTML = Object.entries(D.tracks).filter(([k]) => k !== "all")
     .map(([, t]) => `<span class="chip" style="--c:${colorVar(t.color)}"><i></i>${esc(t.label)}</span>`).join("");
 
   // Live banner on the day
@@ -433,11 +433,7 @@
   const speakerList = D.speakers.length ? D.speakers
     : Array.from({ length: D.speakerSlots || 8 }, (_, i) => ({ id: "slot" + i, seal: sealCols[i % 4] }));
   speakerList.forEach((s) => (speakersById[s.id] = speakersById[s.id] || s));
-  $("#speakerGrid").innerHTML = speakerList.map(speakerCard).join("") + `
-    <a class="spk cfp reveal" data-link="cfp" href="${esc(D.links.cfp)}" target="_blank" rel="noopener">
-      <svg style="width:44px;height:44px"><use href="#i-star"/></svg>
-      <div><h3>Your window could be here.</h3><p>The call for speakers is open for talks, labs and lightning demos. First-time speakers welcome.</p></div>
-      <span class="btn btn-light" style="margin-top:18px">Submit a session →</span></a>`;
+  $("#speakerGrid").innerHTML = speakerList.map(speakerCard).join("");
   $("#speakerGrid").addEventListener("click", (e) => { const b = e.target.closest("button[data-speaker]"); if (b) openSpeaker(b.dataset.speaker); });
   function openSpeaker(id) {
     const s = speakersById[id]; if (!s) return;

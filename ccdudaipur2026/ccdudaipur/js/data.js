@@ -88,9 +88,8 @@ window.CCD = {
     { id: "sp5", name: "Aditya Joshi", role: "Senior Software Engineer", company: "Walmart", photo: "assets/img/aditya.png", seal: "blue" },
     { id: "sp6", name: "Umesh Kumhar", role: "Senior Technical Consultant", company: "Google", photo: "assets/img/umesh.png", seal: "green" },
     { id: "sp7", name: "Rivu Chakraborty", role: "Engineering Lead", company: "Sarvam AI", photo: "assets/img/rivu.png", seal: "yellow" },
-    { id: "sp8", name: "Kalika Prasad Mishra", role: "Chief Technology Officer", company: "Codes For Tomorrow", photo: "assets/img/kalika.png", seal: "red" },
   ],
-  speakerSlots: 8,
+  speakerSlots: 7,
 
   // Where Mewar meets Google
   mewar: [
@@ -163,14 +162,14 @@ window.CCD = {
   ],
 
   faq: [
-    { q: "Who is this for?", a: "Developers, students, architects, data people, founders and anyone curious about building with Google Cloud and AI. The agenda is announced soon, with every session marked by level and Build Labs that start from zero." },
+    { q: "Who is this for?", a: "Developers, students, architects, data people, founders and anyone curious about building with Google Cloud and AI. Check the Agenda section above for the full-day schedule, featuring talks, a mini hackathon, and networking." },
     { q: "Where do I buy a ticket?", a: "Tickets are sold on KonfHub. The ticket page has current prices, student passes and any group or community discounts. The GDG Cloud Udaipur event page has all the official updates." },
     { q: "Do I need to bring a laptop?", a: "For Build Labs and Rapid Hacks, yes. Cloud credits are provided, so you do not need a billing account. The talk tracks need nothing but curiosity." },
     { q: "Will there be food?", a: "Breakfast, a Mewari lunch, and chai with snacks twice. Tell us about dietary needs when you register." },
     { q: "Can I speak?", a: "Yes. The call for speakers is open for talks, labs and lightning demos. First-time speakers from Rajasthan are especially welcome and we will pair you with a mentor." },
     { q: "Can I volunteer?", a: "Please do. Volunteers get a team T-shirt, a front-row seat to how events are made and our lasting gratitude." },
     { q: "Is there a code of conduct?", a: "Yes. CCD Udaipur follows the Google Developer Groups community guidelines. Everyone deserves a harassment-free, welcoming day." },
-    { q: "When will the agenda and speakers be announced?", a: "Soon. Speakers are revealed first, then the full agenda. Follow GDG Cloud Udaipur to hear the moment they drop." },
+    { q: "When will the agenda and speakers be announced?", a: "Both are live! Scroll to the Speakers and Agenda sections above to see the full lineup and download the day's schedule." },
     { q: "I'm coming from outside Udaipur. Any help?", a: "See the Explore Udaipur section for travel, stays and food. December is peak wedding and tourist season, so book early." },
   ],
 
@@ -271,7 +270,7 @@ window.CCD = {
     places: ["Swipe through the city. Every place opens in Google Maps."],
     dive: ["Holding my breath… glub glub.", "These bubbles are all things you can build with."],
     journey: ["Two stops done, two to go."],
-    agenda: ["The seal breaks soon. Add the date to your calendar!"],
+    agenda: ["The full schedule is out! Download it or add 20 Dec to your calendar."],
     hackathon: ["Build solo with Gemini and pitch live at Third Space!"],
     speakers: ["Someone is behind every window. Revealing soon!"],
     play: ["Make a Shahi Pass. It looks great on LinkedIn."],

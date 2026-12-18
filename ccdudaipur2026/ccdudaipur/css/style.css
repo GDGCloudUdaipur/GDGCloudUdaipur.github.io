@@ -746,6 +746,18 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius
 .shape-list span { color: var(--ink-2); font-size: 15px; }
 .track-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 
+/* agenda schedule image board */
+.agenda-board { padding: 24px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; gap: 20px; }
+.agenda-board-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.agenda-board-meta { display: grid; gap: 10px; }
+.agenda-board-meta .eyebrow { margin: 0; }
+.agenda-board .track-chips { margin-top: 0; }
+.agenda-board-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.agenda-board-actions .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.agenda-board-media { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #ffffff; }
+.agenda-img-link { display: block; cursor: zoom-in; }
+.agenda-board-media img { width: 100%; height: auto; display: block; }
+
 /* speakers: jharokha windows */
 .speakers { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .jk { position: relative; border: 0; background: none; padding: 0; cursor: pointer; text-align: center; display: grid; gap: 14px; color: inherit; }
@@ -789,6 +801,9 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius
   .mewar, .hk-tracks { grid-template-columns: 1fr; }
   .farman { padding: 52px 24px 28px; }
   .shape { padding: 26px; }
+  .agenda-board { padding: 16px; border-radius: 22px; gap: 14px; }
+  .agenda-board-actions { width: 100%; }
+  .agenda-board-actions .btn { flex: 1 1 auto; }
   .speakers { grid-template-columns: 1fr 1fr; gap: 14px; }
   .jk-q { font-size: 44px; }
 }
